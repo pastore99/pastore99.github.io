@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carmine Pastore — Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #18181f;
+    --accent: #6c63ff;
+    --accent2: #a78bfa;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --border: rgba(255,255,255,0.08);
+    --tag-bg: rgba(108,99,255,0.12);
+    --tag-border: rgba(108,99,255,0.3);
+    --font-display: 'Syne', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .site {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 0;
+    border-bottom: 0.5px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+    margin: 0 -2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent2); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 6rem 0 5rem;
+    position: relative;
+  }
+  .hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg3);
+    border: 0.5px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    letter-spacing: 0.03em;
+  }
+  .dot-green {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 6px #4ade80;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+  .hero h1 .line2 { color: var(--accent2); display: block; }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+  .hero-sub .highlight { color: var(--accent2); font-style: italic; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 26px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--muted);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 26px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); }
+  .hero-stack {
+    margin-top: 3.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .stack-label { color: var(--muted); font-size: 12px; letter-spacing: 0.05em; }
+  .stack-tag {
+    background: var(--tag-bg);
+    border: 0.5px solid var(--tag-border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: var(--accent2);
+    letter-spacing: 0.02em;
+  }
+
+  /* ── DIVIDER ── */
+  .divider { height: 0.5px; background: var(--border); }
+
+  /* ── SECTION BASE ── */
+  section { padding: 4.5rem 0; }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 2.5rem;
+    color: var(--text);
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+  .about-bio {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  .about-bio strong { color: var(--text); font-weight: 500; }
+  .about-bio p + p { margin-top: 1rem; }
+  .about-skills { display: flex; flex-direction: column; gap: 1.1rem; }
+  .skill-row { display: flex; flex-direction: column; gap: 5px; }
+  .skill-top { display: flex; justify-content: space-between; font-size: 12px; }
+  .skill-name { color: var(--text); }
+  .skill-pct { color: var(--accent2); }
+  .skill-bar { height: 2px; background: var(--bg3); border-radius: 1px; overflow: hidden; }
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 1px;
+    transform-origin: left;
+    animation: growBar 1s ease forwards;
+  }
+  @keyframes growBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* ── PROJECTS ── */
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: var(--bg3);
+    border: 0.5px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.03em;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    border-color: var(--accent2);
+    color: var(--accent2);
+    background: var(--tag-bg);
+  }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .proj-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .proj-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(108,99,255,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .proj-card:hover { border-color: rgba(108,99,255,0.4); transform: translateY(-2px); }
+  .proj-icon {
+    width: 40px; height: 40px;
+    background: var(--tag-bg);
+    border: 0.5px solid var(--tag-border);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin-bottom: 1rem;
+  }
+  .proj-cat {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .proj-title {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+  .proj-desc {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+  .proj-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .proj-tag {
+    background: var(--bg3);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── CONTACT ── */
+  .contact-inner {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 16px;
+    padding: 3.5rem;
+    text-align: center;
+  }
+  .contact-inner .section-title { margin-bottom: 0.5rem; }
+  .contact-inner p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 420px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+  }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg3);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 22px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.15s;
+  }
+  .contact-link:hover { border-color: var(--accent2); color: var(--accent2); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 1.75rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.03em;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .footer-logo span { color: var(--accent2); }
+
+  /* ── TESI ── */
+  .tesi-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .tesi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .tesi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+  .tesi-badge {
+    background: var(--tag-bg);
+    border: 0.5px solid var(--tag-border);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: 0.04em;
+  }
+  .tesi-year {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .tesi-title {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+  .tesi-desc {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+    max-width: 680px;
+  }
+  .tesi-desc .hl { color: var(--accent2); font-style: italic; }
+  .tesi-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .tesi-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tesi-wip {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    font-style: italic;
+    border: 0.5px solid var(--border);
+    border-radius: 100px;
+    padding: 4px 12px;
+  }
+
+  /* ── ACADEMIC ── */
+  .academic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .academic-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .academic-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(108,99,255,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .academic-card:hover { border-color: rgba(108,99,255,0.4); transform: translateY(-2px); }
+  .ac-featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .ac-featured .proj-desc { margin-top: 0.75rem; }
+  .ac-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .ac-featured .ac-header { flex-direction: column; margin-bottom: 0; }
+  .ac-meta {}
+
+  /* ── PROJ LINKS ── */
+  .proj-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 0.75rem; }
+  .proj-link-btn {
+    display: inline-block;
+    background: var(--tag-bg);
+    border: 0.5px solid var(--tag-border);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: var(--accent2);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .proj-link-btn:hover { background: rgba(108,99,255,0.25); border-color: var(--accent2); }
+  .proj-link-wip {
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+    letter-spacing: 0.03em;
+    border: 0.5px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+  }
+
+  /* ── HAMBURGER ── */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--muted);
+    border-radius: 2px;
+    transition: all 0.25s;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  .nav-mobile-menu {
+    display: none;
+    flex-direction: column;
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    margin: 0.75rem 1.25rem 0;
+    overflow: hidden;
+    position: absolute;
+    left: 0; right: 0;
+    z-index: 200;
+  }
+  .nav-mobile-menu.open { display: flex; }
+  .nav-mobile-menu a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 0.03em;
+    padding: 1rem 1.25rem;
+    border-bottom: 0.5px solid var(--border);
+    transition: color 0.15s, background 0.15s;
+  }
+  .nav-mobile-menu a:last-child { border-bottom: none; }
+  .nav-mobile-menu a:hover { color: var(--accent2); background: var(--tag-bg); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .site { padding: 0 1.25rem; }
+
+    nav { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+
+    .hero { padding: 3.5rem 0 3rem; }
+    .hero h1 { font-size: 2.6rem; letter-spacing: -1.5px; }
+    .hero-sub { font-size: 13px; }
+    .hero-ctas { flex-direction: column; }
+    .btn-primary, .btn-outline { text-align: center; }
+
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+    .projects-grid { grid-template-columns: 1fr; }
+    .filter-row { gap: 6px; }
+    .filter-btn { padding: 6px 12px; font-size: 11px; }
+
+    .tesi-card { padding: 1.5rem; }
+    .tesi-top { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .tesi-title { font-size: 1.35rem; }
+    .tesi-footer { flex-direction: column; align-items: flex-start; }
+
+    .academic-grid { grid-template-columns: 1fr; }
+    .ac-featured { grid-column: span 1; grid-template-columns: 1fr; }
+
+    .contact-inner { padding: 2rem 1.25rem; }
+    .contact-links { flex-direction: column; }
+    .contact-link { justify-content: center; }
+
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .section-title { font-size: 1.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="site">
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">CP<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">chi sono</a></li>
+      <li><a href="#progetti">progetti</a></li>
+      <li><a href="#tesi">tesi</a></li>
+      <li><a href="#accademici">università</a></li>
+      <li><a href="#contatti">contatti</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="nav-mobile-menu" id="mobile-menu">
+    <a href="#about" onclick="closeMenu()">chi sono</a>
+    <a href="#progetti" onclick="closeMenu()">progetti</a>
+    <a href="#tesi" onclick="closeMenu()">tesi</a>
+    <a href="#accademici" onclick="closeMenu()">università</a>
+    <a href="#contatti" onclick="closeMenu()">contatti</a>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-status">
+      <div class="dot-green"></div>
+      disponibile per progetti freelance
+    </div>
+    <h1>
+      Carmine
+      <span class="line2">Pastore.</span>
+    </h1>
+    <p class="hero-sub">
+      <span class="highlight">Full-Stack Developer</span> con Laurea Magistrale in Informatica.
+      Costruisco applicazioni web, sistemi gestionali e app mobile su misura — dal database all'interfaccia.
+    </p>
+    <div class="hero-ctas">
+      <a href="#progetti" class="btn-primary">Vedi i progetti →</a>
+      <a href="mailto:pastorecarmine99@gmail.com" class="btn-outline">Scrivimi</a>
+    </div>
+    <div class="hero-stack">
+      <span class="stack-label">stack //</span>
+      <span class="stack-tag">React</span>
+      <span class="stack-tag">Java</span>
+      <span class="stack-tag">Spring Boot</span>
+      <span class="stack-tag">Flutter</span>
+      <span class="stack-tag">PostgreSQL</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">// 01 — chi sono</p>
+    <h2 class="section-title">About me</h2>
+    <div class="about-grid">
+      <div class="about-bio">
+        <p>
+          Sono <strong>Carmine Pastore</strong>, sviluppatore full-stack con sede a <strong>Firenze</strong>.
+          Ho conseguito la Laurea Magistrale in Informatica con una solida formazione in architetture software, basi di dati e sviluppo di sistemi distribuiti.
+        </p>
+        <p>
+          Dopo l'esperienza accademica ho scelto il percorso freelance: mi piace lavorare direttamente con i clienti, capire i loro problemi reali e costruire soluzioni software che funzionano davvero.
+        </p>
+        <p>
+          Lavoro su <strong>applicazioni web</strong>, <strong>gestionali aziendali</strong>, <strong>app mobile</strong> e <strong>dashboard</strong> — sempre con attenzione alla qualità del codice e all'esperienza utente.
+        </p>
+      </div>
+      <div class="about-skills">
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">React / JavaScript</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">Java / Spring Boot</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">Flutter / Dart</span><span class="skill-pct">70%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">SQL / PostgreSQL</span><span class="skill-pct">78%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">REST API Design</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">Git / GitHub</span><span class="skill-pct">82%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROJECTS -->
+  <section id="progetti">
+    <p class="section-label">// 02 — lavori freelance</p>
+    <h2 class="section-title">Progetti</h2>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filterProjects('all', this)">tutti</button>
+      <button class="filter-btn" onclick="filterProjects('web', this)">web</button>
+      <button class="filter-btn" onclick="filterProjects('gestionale', this)">gestionale</button>
+      <button class="filter-btn" onclick="filterProjects('mobile', this)">mobile</button>
+      <button class="filter-btn" onclick="filterProjects('dashboard', this)">dashboard</button>
+    </div>
+    <div class="projects-grid" id="projects-grid">
+
+      <div class="proj-card" data-cat="web">
+        <div class="proj-icon">🌿</div>
+        <div class="proj-cat">sito vetrina</div>
+        <div class="proj-title">Agriturismo Da Giustino</div>
+        <div class="proj-desc">Sito vetrina completo per agriturismo toscano: camere, menu ristorante, sistema di prenotazione con validazione e animazioni Framer Motion.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">React</span>
+          <span class="proj-tag">Tailwind</span>
+          <span class="proj-tag">Framer Motion</span>
+          <span class="proj-tag">React Router</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://da-giustino.vercel.app" target="_blank" class="proj-link-btn">🌐 Live</a>
+          <a href="https://github.com/pastore99/da-giustino" target="_blank" class="proj-link-btn">⌥ GitHub</a>
+        </div>
+      </div>
+
+      <div class="proj-card" data-cat="gestionale">
+        <div class="proj-icon">📦</div>
+        <div class="proj-cat">gestionale</div>
+        <div class="proj-title">Warehouse Manager</div>
+        <div class="proj-desc">Sistema full-stack per la gestione del magazzino: CRUD prodotti, movimentazioni, report PDF e autenticazione JWT.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Spring Boot</span>
+          <span class="proj-tag">React</span>
+          <span class="proj-tag">PostgreSQL</span>
+          <span class="proj-tag">JWT</span>
+        </div>
+        <div class="proj-links">
+          <span class="proj-link-wip">In sviluppo</span>
+        </div>
+      </div>
+
+      <div class="proj-card" data-cat="mobile">
+        <div class="proj-icon">📱</div>
+        <div class="proj-cat">app mobile</div>
+        <div class="proj-title">SportBook</div>
+        <div class="proj-desc">App cross-platform per prenotare campi sportivi. Calendario interattivo, notifiche push e storico prenotazioni.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Flutter</span>
+          <span class="proj-tag">Firebase</span>
+          <span class="proj-tag">SQLite</span>
+        </div>
+        <div class="proj-links">
+          <span class="proj-link-wip">In sviluppo</span>
+        </div>
+      </div>
+
+      <div class="proj-card" data-cat="dashboard">
+        <div class="proj-icon">📊</div>
+        <div class="proj-cat">dashboard</div>
+        <div class="proj-title">Sales Analytics</div>
+        <div class="proj-desc">Dashboard KPI con grafici real-time, filtri temporali avanzati e riepilogo vendite per area geografica.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">React</span>
+          <span class="proj-tag">Chart.js</span>
+          <span class="proj-tag">REST API</span>
+        </div>
+        <div class="proj-links">
+          <span class="proj-link-wip">In sviluppo</span>
+        </div>
+      </div>
+
+      <div class="proj-card" data-cat="web">
+        <div class="proj-icon">🛒</div>
+        <div class="proj-cat">e-commerce</div>
+        <div class="proj-title">ShopUI</div>
+        <div class="proj-desc">Frontend e-commerce completo: carrello, filtri prodotto, ricerca e checkout. Design responsive e accessibile.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">React</span>
+          <span class="proj-tag">Redux</span>
+          <span class="proj-tag">Tailwind</span>
+        </div>
+        <div class="proj-links">
+          <span class="proj-link-wip">In sviluppo</span>
+        </div>
+      </div>
+
+      <div class="proj-card" data-cat="gestionale">
+        <div class="proj-icon">🏥</div>
+        <div class="proj-cat">gestionale</div>
+        <div class="proj-title">MedCalendar</div>
+        <div class="proj-desc">Gestionale per studio medico: agenda appuntamenti, anagrafica pazienti, promemoria email automatici.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Java</span>
+          <span class="proj-tag">Spring</span>
+          <span class="proj-tag">MySQL</span>
+        </div>
+        <div class="proj-links">
+          <span class="proj-link-wip">In sviluppo</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TESI -->
+  <section id="tesi">
+    <p class="section-label">// 03 — ricerca</p>
+    <h2 class="section-title">Tesi di Laurea</h2>
+    <div class="tesi-card">
+      <div class="tesi-top">
+        <div class="tesi-badge">Laurea Magistrale in Informatica</div>
+        <div class="tesi-year">2025</div>
+      </div>
+      <h3 class="tesi-title">Dark Patterns e la loro influenza sulle persone</h3>
+      <p class="tesi-desc">
+        La ricerca analizza i <span class="hl">Dark Patterns</span> — tecniche di design ingannevole utilizzate nelle interfacce digitali per manipolare inconsapevolmente il comportamento degli utenti.
+        Lo studio esamina la classificazione dei pattern più diffusi, il loro impatto cognitivo e psicologico sulle persone, e propone strumenti per il riconoscimento e la mitigazione di queste pratiche.
+      </p>
+      <div class="tesi-footer">
+        <div class="tesi-tags">
+          <span class="proj-tag">UX Research</span>
+          <span class="proj-tag">Psicologia Cognitiva</span>
+          <span class="proj-tag">Human-Computer Interaction</span>
+          <span class="proj-tag">Dark Patterns</span>
+        </div>
+        <span class="tesi-wip">Dettagli in arrivo</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROGETTI ACCADEMICI -->
+  <section id="accademici">
+    <p class="section-label">// 04 — università</p>
+    <h2 class="section-title">Progetti Accademici</h2>
+    <div class="academic-grid">
+
+      <div class="academic-card ac-featured">
+        <div class="ac-header">
+          <div class="proj-icon">🧠</div>
+          <div class="ac-meta">
+            <div class="proj-cat">app mobile · ai · salute mentale</div>
+            <div class="proj-title">WakeApp <span style="font-size:12px;color:var(--accent2);font-family:var(--font-mono);font-weight:400;">🏆 Giuria Coach Award</span></div>
+          </div>
+        </div>
+        <p class="proj-desc">
+          Applicazione mobile per il supporto alla cura della <strong style="color:var(--text)">depressione maggiore</strong>. Integra un sistema di AI per il riconoscimento delle emozioni tramite analisi video e audio in tempo reale, con dashboard multi-piattaforma per i medici. Vincitrice dell'App Challenge dell'Università di Salerno.
+        </p>
+        <div class="proj-tags">
+          <span class="proj-tag">Flutter</span>
+          <span class="proj-tag">Dart</span>
+          <span class="proj-tag">AI / ML</span>
+          <span class="proj-tag">IoT</span>
+          <span class="proj-tag">Audio Analysis</span>
+          <span class="proj-tag">Firebase</span>
+        </div>
+        <div class="proj-links" style="margin-top:1rem;">
+          <a href="https://github.com/pastore99/WakeApp" target="_blank" class="proj-link-btn">⌥ GitHub</a>
+        </div>
+      </div>
+
+      <div class="academic-card">
+        <div class="ac-header">
+          <div class="proj-icon">🎓</div>
+          <div class="ac-meta">
+            <div class="proj-cat">computer vision · educazione · deep learning</div>
+            <div class="proj-title">BeHappy</div>
+          </div>
+        </div>
+        <p class="proj-desc">
+          Sistema DL per il monitoraggio dell'attenzione in classe tramite <strong style="color:var(--text)">Facial Emotion Recognition</strong>. Rileva in tempo reale le emozioni degli studenti per fornire ai docenti insight aggregati sul coinvolgimento della classe.
+        </p>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span>
+          <span class="proj-tag">TensorFlow</span>
+          <span class="proj-tag">Keras</span>
+          <span class="proj-tag">Flask</span>
+          <span class="proj-tag">DVC</span>
+        </div>
+        <div class="proj-links" style="margin-top:1rem;">
+          <a href="https://github.com/pastore99/EmotionRecognitionForSE4AI-" target="_blank" class="proj-link-btn">⌥ GitHub</a>
+        </div>
+      </div>
+
+      <div class="academic-card">
+        <div class="ac-header">
+          <div class="proj-icon">🗣️</div>
+          <div class="ac-meta">
+            <div class="proj-cat">ai · healthcare · project management</div>
+            <div class="proj-title">TalkAId</div>
+          </div>
+        </div>
+        <p class="proj-desc">
+          Piattaforma web per <strong style="color:var(--text)">sedute di logopedia a distanza</strong>, ideata e coordinata da PM. I logopedisti assegnano esercizi personalizzati (lettura, immagini, cruciverba), mentre il modulo AI su <strong style="color:var(--text)">Azure Cognitive Services</strong> valuta la fonetica in tempo reale. Include sistema di messaggistica, prenotazione appuntamenti e analisi trend delle performance.
+        </p>
+        <div class="proj-tags">
+          <span class="proj-tag">Java</span>
+          <span class="proj-tag">Python</span>
+          <span class="proj-tag">Azure AI</span>
+          <span class="proj-tag">MySQL</span>
+          <span class="proj-tag">Tomcat</span>
+          <span class="proj-tag">Project Management</span>
+        </div>
+        <div class="proj-links" style="margin-top:1rem;">
+          <a href="https://github.com/pastore99/TalkAId" target="_blank" class="proj-link-btn">⌥ GitHub</a>
+        </div>
+      </div>
+
+      <div class="academic-card">
+        <div class="ac-header">
+          <div class="proj-icon">🎬</div>
+          <div class="ac-meta">
+            <div class="proj-cat">data engineering · web app · database</div>
+            <div class="proj-title">PopChips</div>
+          </div>
+        </div>
+        <p class="proj-desc">
+          Web app per la visualizzazione e confronto di rating cinematografici da <strong style="color:var(--text)">Rotten Tomatoes, Netflix e IMDb</strong>. Pipeline di data processing in Python su dataset Kaggle, CRUD completo e interfaccia web con Node.js e MongoDB.
+        </p>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span>
+          <span class="proj-tag">Node.js</span>
+          <span class="proj-tag">MongoDB</span>
+          <span class="proj-tag">Express.js</span>
+          <span class="proj-tag">Kaggle</span>
+        </div>
+        <div class="proj-links" style="margin-top:1rem;">
+          <a href="https://github.com/pastore99/PopChips" target="_blank" class="proj-link-btn">⌥ GitHub</a>
+        </div>
+      </div>
+
+      <div class="academic-card">
+        <div class="ac-header">
+          <div class="proj-icon">⚙️</div>
+          <div class="ac-meta">
+            <div class="proj-cat">compilatori · teoria dei linguaggi · java</div>
+            <div class="proj-title">Toy2 Compiler</div>
+          </div>
+        </div>
+        <p class="proj-desc">
+          Compilatore front-end per il linguaggio Toy2, sviluppato nell'ambito del corso di Compilatori. Implementa <strong style="color:var(--text)">analisi lessicale e sintattica</strong> tramite JFlex e JCup, dimostrando padronanza della teoria dei linguaggi formali e delle grammatiche context-free.
+        </p>
+        <div class="proj-tags">
+          <span class="proj-tag">Java</span>
+          <span class="proj-tag">JFlex</span>
+          <span class="proj-tag">JCup</span>
+          <span class="proj-tag">Maven</span>
+          <span class="proj-tag">Teoria dei Compilatori</span>
+        </div>
+        <div class="proj-links" style="margin-top:1rem;">
+          <a href="https://github.com/pastore99/Toy2_Compiler" target="_blank" class="proj-link-btn">⌥ GitHub</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contatti">
+    <div class="contact-inner">
+      <p class="section-label">// 05 — contatti</p>
+      <h2 class="section-title">Lavoriamo insieme</h2>
+      <p>Hai un progetto in mente? Sono disponibile per collaborazioni freelance. Raccontami la tua idea e costruiamo qualcosa di concreto.</p>
+      <div class="contact-links">
+        <a href="mailto:pastorecarmine99@gmail.com" class="contact-link">✉ pastorecarmine99@gmail.com</a>
+        <a href="https://github.com/pastore99" target="_blank" class="contact-link">⌥ github.com/pastore99</a>
+        <a href="https://linkedin.com/in/carmine-pastore" target="_blank" class="contact-link">◆ LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2025 Carmine Pastore — tutti i diritti riservati</span>
+    <span class="footer-logo">CP<span>.</span></span>
+  </footer>
+
+</div>
+
+<script>
+  function filterProjects(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.proj-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMenu() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+
+  // Smooth scroll per i link nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
